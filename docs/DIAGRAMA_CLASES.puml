@@ -1,0 +1,123 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "modelo" {
+  abstract class Casilla {
+    - estado: EstadoCasilla
+    + getEstado(): EstadoCasilla
+    + estaDescubierta(): boolean
+    + estaMarcada(): boolean
+    {abstract} + esMina(): boolean
+    {abstract} + getContenidoVisible(): String
+    ~ cambiarEstado(estado: EstadoCasilla): void
+  }
+
+  class CasillaMinada {
+    + esMina(): boolean
+    + getContenidoVisible(): String
+  }
+
+  class CasillaSegura {
+    - minasAdyacentes: int
+    + esMina(): boolean
+    + getMinasAdyacentes(): int
+    + getContenidoVisible(): String
+    ~ establecerMinasAdyacentes(cantidad: int): void
+  }
+
+  class Tablero {
+    - filas: int
+    - columnas: int
+    - cantidadMinas: int
+    - casillas: Casilla[][]
+    - casillasSegurasReveladas: int
+    + Tablero()
+    + Tablero(aleatorio: Random)
+    + revelar(coordenada: Coordenada): boolean
+    + alternarBandera(coordenada: Coordenada): boolean
+    + obtenerCasilla(coordenada: Coordenada): Casilla
+    + todasLasCasillasSegurasEstanReveladas(): boolean
+    + revelarTodasLasMinas(): void
+  }
+
+  class Partida {
+    - jugador: Jugador
+    - tablero: Tablero
+    - estado: EstadoPartida
+    + descubrir(coordenada: Coordenada): void
+    + alternarBandera(coordenada: Coordenada): boolean
+    + estaTerminada(): boolean
+  }
+
+  class Jugador {
+    - nombre: String
+    + getNombre(): String
+  }
+
+  class Coordenada <<record>> {
+    + fila: int
+    + columna: int
+    + desdeTexto(entrada: String): Coordenada
+    + aTexto(): String
+  }
+
+  enum EstadoCasilla {
+    CUBIERTA
+    DESCUBIERTA
+    MARCADA
+  }
+
+  enum EstadoPartida {
+    EN_CURSO
+    GANADA
+    PERDIDA
+  }
+}
+
+package "persistencia" {
+  interface RepositorioPartidas {
+    + guardar(partida: Partida, destino: Path): void
+    + cargar(origen: Path): Partida
+  }
+  class RepositorioPartidasBinario
+}
+
+package "vista" {
+  class VistaConsola
+}
+
+package "controlador" {
+  class JuegoControlador {
+    - vista: VistaConsola
+    - repositorio: RepositorioPartidas
+    - archivoPartida: Path
+    + ejecutar(): void
+  }
+}
+
+package "excepciones" {
+  class CoordenadaInvalidaException
+  class CasillaYaDescubiertaException
+  class CasillaMarcadaException
+  class PartidaTerminadaException
+}
+
+Casilla <|-- CasillaMinada
+Casilla <|-- CasillaSegura
+Tablero *-- "filas × columnas" Casilla
+Partida *-- Jugador
+Partida *-- Tablero
+Tablero ..> Coordenada
+Partida ..> EstadoPartida
+Casilla ..> EstadoCasilla
+RepositorioPartidas <|.. RepositorioPartidasBinario
+RepositorioPartidas ..> Partida
+JuegoControlador --> VistaConsola
+JuegoControlador --> RepositorioPartidas
+JuegoControlador --> Partida
+Tablero ..> CoordenadaInvalidaException
+Tablero ..> CasillaYaDescubiertaException
+Tablero ..> CasillaMarcadaException
+Partida ..> PartidaTerminadaException
+@enduml
