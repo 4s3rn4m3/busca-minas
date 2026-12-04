@@ -1,0 +1,16 @@
+# Archivos compilados
+/build/
+*.class
+
+# Partidas guardadas locales
+/partidas/
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Configuración local de IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
