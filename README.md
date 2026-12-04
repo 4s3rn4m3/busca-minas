@@ -2,26 +2,28 @@
 
 **Universidad Politécnica Salesiana**  
 **Asignatura:** Programación Orientada a Objetos (POO)  
-**Lenguaje:** Java 17 o superior  
-**Tipo de aplicación:** juego de consola con arquitectura MVC
+**Lenguaje:** Java 17  
+**Pruebas:** JUnit 5  
+**Entorno recomendado:** Eclipse IDE con integración Maven (m2e)  
+**Arquitectura:** Modelo–Vista–Controlador (MVC)
 
 ## 1. Descripción
 
-Este proyecto implementa una versión de Buscaminas para consola. El tablero predeterminado tiene **10 filas, 10 columnas y 10 minas** ubicadas aleatoriamente. El jugador gana cuando descubre todas las casillas seguras y pierde cuando descubre una mina.
+Este proyecto implementa el juego Buscaminas en consola solicitado para el examen práctico de Programación Orientada a Objetos. El tablero predeterminado tiene **10 filas, 10 columnas y 10 minas** ubicadas aleatoriamente. El jugador gana al descubrir todas las casillas que no contienen minas y pierde al descubrir una mina.
 
-El proyecto está organizado para aplicar los conceptos solicitados en el examen: clases y objetos, encapsulamiento, herencia, polimorfismo, interfaces, asociaciones, patrón MVC, excepciones propias, serialización binaria, pruebas automatizadas y código limpio.
+El programa separa el dominio, la presentación, el control y la persistencia en paquetes independientes. La suite automatizada utiliza JUnit Jupiter 5 y está preparada para ejecutarse desde Eclipse.
 
 ## 2. Funcionalidades
 
-- Generación aleatoria de 10 minas en un tablero de 10 × 10, sin repetir posiciones.
-- Cálculo de minas adyacentes, incluidas las diagonales.
-- Selección de casillas mediante coordenadas como `A5` o `J10`.
-- Expansión automática de las casillas seguras conectadas cuando se descubre una casilla con cero minas adyacentes.
-- Colocación y retirada de banderas para señalar posibles minas.
+- Tablero de 10 × 10 con exactamente 10 minas aleatorias.
+- Cálculo de minas en las ocho posiciones adyacentes, incluidas las diagonales.
+- Selección de casillas mediante coordenadas como `A5` y `J10`.
+- Expansión automática de las casillas seguras contiguas al descubrir una casilla sin minas alrededor.
+- Colocación y retirada de banderas.
 - Detección de victoria y derrota.
-- Visualización del tablero después de cada acción.
-- Guardado y recuperación del estado completo de la partida mediante serialización de objetos en un archivo binario.
-- Pruebas automatizadas ejecutables sin instalar bibliotecas externas.
+- Actualización del tablero después de cada acción.
+- Guardado y recuperación del estado de una partida mediante serialización binaria.
+- Pruebas unitarias JUnit 5.
 
 ### Símbolos del tablero
 
@@ -31,46 +33,58 @@ El proyecto está organizado para aplicar los conceptos solicitados en el examen
 | `F` | Casilla marcada con una bandera |
 | `X` | Mina descubierta |
 | `V` | Casilla segura descubierta con cero minas adyacentes |
-| `1` a `8` | Número de minas en las casillas vecinas |
+| `1` a `8` | Cantidad de minas en las casillas vecinas |
 
-## 3. Requisitos previos
+## 3. Requisitos
 
-- JDK 17 o superior (el proyecto se compila con compatibilidad Java 17).
-- Terminal de Linux, macOS o Windows.
-- No se necesita Maven, Gradle ni conexión a Internet para compilar, jugar o ejecutar las pruebas.
+- JDK 17 o superior.
+- Eclipse IDE for Java Developers con integración Maven (m2e).
+- Conexión a Internet durante la primera resolución de dependencias Maven, salvo que JUnit 5 y los complementos ya estén disponibles en la caché local.
 
-Comprueba la instalación de Java:
+El proyecto utiliza características del lenguaje Java 17. En Eclipse, configura un JDK 17 o superior y conserva el nivel de compilación 17 establecido en `pom.xml` y en `.settings/org.eclipse.jdt.core.prefs`.
 
-```bash
-java -version
-javac -version
+## 4. Importar el proyecto en Eclipse (Windows)
+
+El proyecto incluye `pom.xml`, `.project`, `.classpath` y la configuración del compilador para que Eclipse identifique las carpetas de código y las dependencias de Maven.
+
+1. Descomprime `Buscaminas_UPS_completo.zip`.
+2. Abre Eclipse y selecciona **File → Import… → Maven → Existing Maven Projects**.
+3. En **Root Directory**, selecciona la carpeta `minesweeper`, donde está `pom.xml`.
+4. Comprueba que aparece el proyecto `com.ups:buscaminas-ups` y pulsa **Finish**.
+5. Espera a que Maven resuelva las dependencias. La primera importación requiere acceso a Internet para obtener JUnit 5 y los complementos de compilación, si aún no están descargados.
+6. Cuando termine la importación, expande el proyecto y verifica que no haya errores en `src/main/java` ni `src/test/java`.
+
+Si Eclipse muestra errores de dependencias, haz clic derecho sobre el proyecto y selecciona **Maven → Update Project…**. Comprueba también en **Project → Properties → Java Compiler** que el nivel sea 17 y en **Java Build Path → Libraries** que se use un JDK 17 o superior.
+
+## 5. Ejecutar el juego desde Eclipse
+
+1. En el explorador de proyectos, abre `src/main/java/com/ups/buscaminas/Main.java`.
+2. Haz clic derecho dentro del archivo o sobre `Main.java`.
+3. Selecciona **Run As → Java Application**.
+4. Utiliza la consola de Eclipse para introducir el nombre y las opciones del juego.
+
+El menú principal presenta las opciones de nueva partida, cargar una partida guardada y salir. Durante la partida se puede descubrir una casilla, marcar o retirar una bandera, guardar o regresar al menú principal.
+
+## 6. Ejecutar las pruebas JUnit 5 desde Eclipse
+
+La clase de pruebas está ubicada en:
+
+```text
+src/test/java/com/ups/buscaminas/PruebasUnitariasTest.java
 ```
 
-## 4. Compilar y ejecutar
+Para ejecutar la suite:
 
-### Linux / macOS
+1. Expande `src/test/java` y abre `PruebasUnitariasTest.java`.
+2. Haz clic derecho sobre el archivo.
+3. Selecciona **Run As → JUnit Test**.
+4. Revisa la vista **JUnit**. La barra verde indica que todas las pruebas finalizaron correctamente; una barra roja permite localizar el método y la aserción que fallaron.
 
-Desde la carpeta raíz del proyecto:
+También se puede hacer clic derecho sobre el proyecto y seleccionar **Run As → JUnit Test** para ejecutar las pruebas descubiertas en el proyecto.
 
-```bash
-chmod +x run.sh test.sh clean.sh
-./run.sh
-```
+La dependencia `junit-jupiter` está declarada en `pom.xml` con alcance `test`, y Maven Surefire está configurado para ejecutar JUnit Platform. La clase termina en `Test`, por lo que se ajusta al patrón de descubrimiento predeterminado de Surefire. Eclipse debe haber terminado de resolver las dependencias Maven para habilitar el ejecutor JUnit.
 
-El script `run.sh` compila los archivos de `src/main/java` y ejecuta la clase `com.ups.buscaminas.Main`. Los archivos compilados se guardan en `build/classes/`.
-
-### Windows (PowerShell)
-
-Desde la carpeta raíz del proyecto:
-
-```powershell
-New-Item -ItemType Directory -Force build\classes | Out-Null
-$files = Get-ChildItem -Recurse src\main\java -Filter *.java | ForEach-Object { $_.FullName }
-javac --release 17 -encoding UTF-8 -d build\classes $files
-java -Dfile.encoding=UTF-8 -cp build\classes com.ups.buscaminas.Main
-```
-
-## 5. Cómo jugar
+## 7. Cómo jugar
 
 Al iniciar se muestra el menú principal:
 
@@ -81,7 +95,7 @@ MENÚ PRINCIPAL
 3. Salir
 ```
 
-Al crear una partida, escribe el nombre del jugador. Durante el juego se muestra el tablero y este menú:
+Al comenzar una partida nueva se solicita el nombre del jugador. Durante el juego se presenta el siguiente menú:
 
 ```text
 1. Descubrir una casilla
@@ -90,9 +104,7 @@ Al crear una partida, escribe el nombre del jugador. Durante el juego se muestra
 4. Volver al menú principal
 ```
 
-Para descubrir una casilla o colocar/retirar una bandera, introduce su coordenada. Ejemplos válidos: `A5`, `B10`, `J1` y `J10`. Las letras identifican las filas y los números identifican las columnas.
-
-Una casilla marcada con `F` no se puede descubrir hasta retirar su bandera. Si se descubre una mina, la partida termina. Si se descubren las 90 casillas seguras, se gana.
+Para descubrir o marcar una casilla, introduce su coordenada. Las letras identifican las filas (A–J) y los números las columnas (1–10). Una casilla marcada no puede descubrirse hasta retirar la bandera. Si se descubre una mina, la partida termina. Si se descubren las 90 casillas seguras, el jugador gana.
 
 ### Ejemplo de tablero
 
@@ -110,77 +122,57 @@ Una casilla marcada con `F` no se puede descubrir hasta retirar su bandera. Si s
   J    #  #  #  #  #  #  #  #  #  #
 ```
 
-La distribución real de minas y los números que aparecen después de descubrir casillas dependen de la generación aleatoria.
+La distribución real de las minas y los números dependen de la generación aleatoria.
 
-## 6. Guardado y carga de partidas
+## 8. Guardado y carga de partidas
 
-La opción **Guardar partida** escribe el estado actual en:
+La opción **Guardar partida** escribe el estado actual en el archivo `partidas/partida-guardada.dat`. Al guardar por primera vez, el programa crea automáticamente la carpeta `partidas`. Desde el menú principal se puede seleccionar **Cargar partida guardada** para continuar.
 
-```text
-partidas/partida-guardada.dat
-```
+La persistencia se implementa mediante `ObjectOutputStream` y `ObjectInputStream`. El guardado se escribe primero en un archivo temporal y después se mueve al destino para reducir el riesgo de dejar un archivo incompleto. La carga aplica un filtro de deserialización que limita el tamaño, la profundidad, el número de referencias y las clases permitidas.
 
-Desde el menú principal, selecciona **Cargar partida guardada** para continuar. La carpeta y el archivo se crean automáticamente al guardar.
+El archivo `.dat` es binario y no debe editarse manualmente. No se deben cargar archivos de partidas provenientes de fuentes desconocidas.
 
-La persistencia se implementa mediante `ObjectOutputStream` y `ObjectInputStream`. La escritura se realiza primero en un archivo temporal y después se reemplaza el destino, para reducir el riesgo de dejar un guardado incompleto. La lectura aplica un filtro de deserialización que limita tamaño, profundidad, referencias y clases permitidas.
+## 9. Pruebas unitarias y TDD
 
-El archivo `.dat` es binario; no debe editarse manualmente. No se deben cargar archivos de partidas provenientes de fuentes desconocidas.
-
-## 7. Pruebas automatizadas
-
-Ejecuta las pruebas desde la raíz:
-
-```bash
-./test.sh
-```
-
-En Windows se pueden compilar y ejecutar las pruebas con:
-
-```powershell
-New-Item -ItemType Directory -Force build\test-classes | Out-Null
-$files = Get-ChildItem -Recurse src\main\java,src\test\java -Filter *.java | ForEach-Object { $_.FullName }
-javac --release 17 -encoding UTF-8 -d build\test-classes $files
-java -Dfile.encoding=UTF-8 -ea -cp build\test-classes com.ups.buscaminas.PruebasUnitarias
-```
-
-La batería comprueba, entre otros aspectos:
+La suite actual contiene **siete métodos de prueba JUnit 5** y **212 aserciones**. Los escenarios cubiertos son:
 
 1. Conversión y validación de coordenadas.
-2. Cantidad de minas y cálculo de números adyacentes.
-3. Colocación y retirada de banderas.
-4. Excepciones por acciones no permitidas.
-5. Expansión automática de zonas seguras.
-6. Condiciones de victoria y derrota.
-7. Conservación del jugador, tablero y banderas al guardar y cargar.
+2. Inicialización del tablero, cantidad de minas y cálculo de números adyacentes.
+3. Colocación y retirada de banderas, y excepciones de casillas.
+4. Expansión automática de regiones seguras.
+5. Condiciones de victoria y derrota.
+6. Guardado y recuperación binaria de una partida.
+7. Manejo de una entrada no numérica en el menú mediante `InputMismatchException`.
 
-Las pruebas usan únicamente el JDK y un generador aleatorio con semilla fija para que los escenarios sean reproducibles. Están en `src/test/java/com/ups/buscaminas/PruebasUnitarias.java`.
+También se comprueba el control de índices fuera del tablero mediante `ArrayIndexOutOfBoundsException`, que se transforma en `CoordenadaInvalidaException`, y el uso de excepciones de dominio como `CasillaYaDescubiertaException`.
 
-### Aplicación de TDD
+La clase de pruebas utiliza `@Test`, `@DisplayName` y aserciones de `org.junit.jupiter.api.Assertions`. Para aplicar y demostrar TDD durante el desarrollo, el equipo debe conservar el orden real de cada ciclo **Rojo–Verde–Refactor** en sus commits: primero prueba fallida, luego implementación y finalmente refactorización. La suite por sí sola verifica el comportamiento, pero el historial de Git es el que permite demostrar el orden temporal del proceso.
 
-La suite deja automatizados los comportamientos que deben verificarse al modificar el juego. Para evidenciar el ciclo **Rojo–Verde–Refactor** en el historial de Git, el equipo debe registrar primero una prueba que falle, después la implementación que la haga pasar y finalmente los cambios de refactorización. La presencia de pruebas en el proyecto no sustituye la evidencia cronológica de ese proceso en los commits.
+## 10. Arquitectura y estructura del código
 
-## 8. Arquitectura y organización del código
+El sistema aplica MVC y organiza las clases por responsabilidad:
 
-Se utiliza MVC para separar responsabilidades:
+- **Modelo (`modelo`):** contiene el tablero, las casillas, el jugador, las coordenadas y las reglas de la partida.
+- **Vista (`vista`):** presenta los menús, muestra el tablero y lee las entradas de consola.
+- **Controlador (`controlador`):** coordina las opciones del jugador con el modelo, la vista y la persistencia.
+- **Persistencia (`persistencia`):** define el contrato `RepositorioPartidas` y su implementación binaria `RepositorioPartidasBinario`.
+- **Excepciones (`excepciones`):** agrupa las excepciones específicas del dominio.
 
-- **Modelo (`modelo`):** estado del juego, tablero, casillas, jugador, coordenadas y reglas de victoria/derrota.
-- **Vista (`vista`):** menús, tablero en consola y lectura de entradas.
-- **Controlador (`controlador`):** recibe las opciones del jugador y coordina el modelo, la vista y el repositorio.
-- **Persistencia (`persistencia`):** contrato de almacenamiento y su implementación binaria.
-- **Excepciones (`excepciones`):** errores específicos del dominio del juego.
-
-### Estructura de carpetas
+### Estructura del proyecto
 
 ```text
 minesweeper/
+├── .classpath
+├── .project
+├── .settings/
+│   ├── org.eclipse.jdt.core.prefs
+│   └── org.eclipse.m2e.core.prefs
+├── pom.xml
 ├── README.md
-├── .gitignore
-├── run.sh
-├── test.sh
-├── clean.sh
 ├── docs/
 │   ├── DIAGRAMA_CLASES.puml
 │   ├── DISENO_Y_REQUISITOS.md
+│   ├── GUIA_ECLIPSE_WINDOWS.md
 │   ├── GUIA_GITHUB.md
 │   └── GUIA_TDD.md
 └── src/
@@ -192,55 +184,51 @@ minesweeper/
     │   ├── persistencia/
     │   └── vista/
     └── test/java/com/ups/buscaminas/
-        └── PruebasUnitarias.java
+        └── PruebasUnitariasTest.java
 ```
 
-## 9. Conceptos de POO aplicados
+## 11. Conceptos de POO aplicados
 
-| Concepto | Aplicación en el proyecto |
+| Concepto | Aplicación |
 |---|---|
 | Clases y objetos | `Partida`, `Tablero`, `Jugador`, `Casilla` y sus objetos. |
-| Encapsulamiento | Atributos privados; el estado de las casillas cambia a través del tablero. |
+| Encapsulamiento | Atributos privados; el estado de las casillas cambia mediante operaciones del modelo. |
 | Herencia | `CasillaMinada` y `CasillaSegura` heredan de `Casilla`. |
-| Polimorfismo | El tablero manipula objetos `Casilla` y consulta `esMina()` / `getContenidoVisible()` sin depender de una única subclase. |
+| Polimorfismo | El tablero trabaja con referencias `Casilla` y utiliza los métodos abstractos de sus subclases. |
 | Interfaces | `RepositorioPartidas` define el contrato de persistencia. |
-| Asociación | `Partida` contiene un `Jugador` y un `Tablero`; `Tablero` administra una matriz de `Casilla`. |
-| Dependencia | El controlador depende de las abstracciones de vista y repositorio que coordina. |
-| MVC | `modelo`, `vista` y `controlador` mantienen responsabilidades separadas. |
+| Asociación | `Partida` contiene un `Jugador` y un `Tablero`; `Tablero` administra `Casilla[][]`. |
+| MVC | Los paquetes `modelo`, `vista` y `controlador` separan la lógica, la presentación y la coordinación. |
 
-El diagrama UML se encuentra en `docs/DIAGRAMA_CLASES.puml`. Puede abrirse con PlantUML o incorporarse a la documentación del equipo.
+El diagrama de clases editable se encuentra en `docs/DIAGRAMA_CLASES.puml`.
 
-## 10. Excepciones
+## 12. Manejo de excepciones
 
-Se definen las siguientes excepciones de dominio:
+El proyecto incluye:
 
-- `CoordenadaInvalidaException`: coordenadas con formato o límites incorrectos.
-- `CasillaYaDescubiertaException`: intento de volver a descubrir o marcar una casilla descubierta.
-- `CasillaMarcadaException`: intento de descubrir una casilla que todavía tiene bandera.
+- `CoordenadaInvalidaException`: coordenadas con formato incorrecto o fuera de los límites.
+- `CasillaYaDescubiertaException`: intento de descubrir o marcar una casilla ya descubierta.
+- `CasillaMarcadaException`: intento de descubrir una casilla que tiene bandera.
 - `PartidaTerminadaException`: intento de actuar después de ganar o perder.
 
-La vista controla `InputMismatchException` cuando el usuario introduce una opción no numérica. El acceso a la matriz en el modelo controla `ArrayIndexOutOfBoundsException` y comunica el problema mediante `CoordenadaInvalidaException`.
+La vista captura `InputMismatchException` cuando se introduce una opción no numérica. El tablero captura `ArrayIndexOutOfBoundsException` al acceder a una posición inexistente y comunica el problema mediante una excepción de dominio.
 
-## 11. Técnica de código limpio
+## 13. Técnica de código limpio
 
-La técnica seleccionada es **KISS (Keep It Simple, Stupid)**: cada clase tiene una responsabilidad acotada y el flujo del juego utiliza operaciones explícitas. Como apoyo se evita repetir reglas en distintos componentes y se centraliza el acceso al tablero y a la persistencia.
+La técnica seleccionada es **KISS (Keep It Simple)**. Las clases tienen responsabilidades acotadas, los nombres representan conceptos del dominio y las reglas del juego se concentran en el modelo. La vista no implementa las reglas ni realiza operaciones de persistencia.
 
-## 12. Git y GitHub
+## 14. GitHub y participación del equipo
 
-El proyecto incluye el código y la documentación local, pero **no incluye un repositorio remoto ni historial de commits**, porque esos elementos deben crearse desde la cuenta real del equipo. La rúbrica solicita al menos dos commits por integrante en fechas diferentes. No se deben fabricar autores, fechas ni contribuciones.
+El proyecto incluye `docs/GUIA_GITHUB.md` con una propuesta de organización del trabajo y publicación. El equipo debe crear su repositorio remoto real y compartir su enlace en el informe académico.
 
-Consulta `docs/GUIA_GITHUB.md` para inicializar el repositorio, conectar el remoto, organizar el trabajo de cuatro integrantes y comprobar el historial.
+La rúbrica solicita cuatro integrantes y al menos dos commits por integrante en fechas diferentes. Cada estudiante debe trabajar con su propia identidad de Git y registrar cambios reales. El ZIP no inventa autores, fechas ni un repositorio remoto.
 
-## 13. Limpieza de archivos generados
+## 15. Documentación incluida
 
-En Linux o macOS:
+- `README.md`: requisitos, importación en Eclipse, ejecución, uso y pruebas.
+- `docs/DIAGRAMA_CLASES.puml`: diagrama de clases en formato PlantUML.
+- `docs/DISENO_Y_REQUISITOS.md`: decisiones de diseño y trazabilidad respecto del enunciado.
+- `docs/GUIA_ECLIPSE_WINDOWS.md`: instrucciones para el entorno Windows del docente.
+- `docs/GUIA_GITHUB.md`: organización del repositorio y colaboración de los cuatro integrantes.
+- `docs/GUIA_TDD.md`: ciclo Rojo–Verde–Refactor y alcance de las pruebas.
 
-```bash
-./clean.sh
-```
-
-El comando elimina `build/` y `partidas/`. Ejecuta esta acción únicamente cuando ya no necesites las clases compiladas ni el guardado local.
-
-## 14. Alcance de esta entrega
-
-Esta entrega incluye el código fuente, las pruebas automatizadas, scripts de ejecución, el README y documentación técnica en Markdown/PlantUML. También se proporciona `docs/INFORME_OVERLEAF.tex` como borrador fuente editable para copiar o adaptar en Overleaf. **No se genera ningún PDF.** El equipo debe completar los nombres, los datos de portada, el enlace real de GitHub y la evidencia de commits antes de presentar el informe.
+El proyecto no incluye scripts de ejecución ni archivos de informe LaTeX/PDF. El informe académico se elaborará por separado.
